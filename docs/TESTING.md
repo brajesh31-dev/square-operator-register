@@ -1,0 +1,5 @@
+# Verification plan
+
+The independent oracle defines each operator as a literal permutation of square corners TL, TR, BR, BL. For all 64 ordered pairs it composes those arrays, compares the computed label, reversed label and commutation, checks each colored point using independent affine interpolation from transformed corners, and tests each row/column contains all eight results. It checks 512 associativity triples and all eight inverse identities and point restorations. Additional tests cover opening examples, bounds, no-op history, undo and reset.
+
+The actual browser contract targets four widths (1280, 768, 390 and 320) with standard and reduced motion. It verifies public static pages and illustration, all 64 native table buttons, applied/outline cell markers, actual SVG cx/cy and original coordinate attributes, swapped draft and unapplied proof, touch or keyboard application, commutation, undo, selected native fields, identity result, reset, no horizontal overflow, no external requests and custom 404. Actual hosted workflow results are recorded only once observed.
