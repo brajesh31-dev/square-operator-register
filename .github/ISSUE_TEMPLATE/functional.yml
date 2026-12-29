@@ -1,0 +1,13 @@
+name: Operator bench interface
+description: Report an interaction or layout discrepancy
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Interaction steps and expected result
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Viewport width, input method and motion preference
