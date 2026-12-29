@@ -6,7 +6,7 @@
 
 ## Contents
 
-- [Intended live register](https://brajesh31-dev.github.io/square-operator-register/)
+- [Live register](https://brajesh31-dev.github.io/square-operator-register/)
 - [Operator bench](site/lab.html)
 - [Mathematical method](site/method.html)
 - [Model](docs/MODEL.md)
@@ -60,8 +60,16 @@ npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund pl
 CHROMIUM_PATH=/path/to/chromium npm run test:browser
 ```
 
-The Chromium workflow tests all four widths and both motion settings before static Pages deployment. CodeQL and workflow action revisions are pinned. No hosted pass or deployment is claimed until actual evidence is available.
+The Chromium workflow tests all four widths and both motion settings before static Pages deployment. CodeQL and workflow action revisions are pinned. Hosted verification is documented below.
 
 ## Boundaries
 
 The project demonstrates one abstract finite group. It is not a physical engineering system, map, navigation or risk tool, real client portfolio, or proprietary Framer template. The official primary mathematical textbook is cited for the conventional group framework; all implementation and art are independently produced. No license grant or registry publication is implied.
+
+## Verified live checkpoint — 2026-12-29
+
+Initial source commit [c18c8e5](https://github.com/brajesh31-dev/square-operator-register/commit/c18c8e5a14b0cb7fab20fa1127e76d59f584d254) matched all 32 frozen files. The [initial hosted gate](https://github.com/brajesh31-dev/square-operator-register/actions/runs/52583731321) found an actual signed-zero coordinate discrepancy (−0 rather than canonical 0) and correctly blocked deployment. The runtime now normalizes zero coordinates; the unchanged earlier tests plus a new strict axis, inverse and composition regression test all passed. In-memory execution of the seven tests covered 3,696 strict assertions. A separate matrix oracle independently verified 64 pairs, 512 associativity triples, 3,136 coordinate checks, all eight inverses and bounded history with 4,779 assertions.
+
+The exact repaired commit [06fe449](https://github.com/brajesh31-dev/square-operator-register/commit/06fe449312ed3dece44ee7de901e16a44aed16b4) contained only the two authorized runtime/test modifications (32 files, 48,347 bytes). [Pages verify and deploy](https://github.com/brajesh31-dev/square-operator-register/actions/runs/52584095931) and [CodeQL](https://github.com/brajesh31-dev/square-operator-register/actions/runs/52584095859) succeeded. Hosted Node passed all seven model tests; Chromium passed all eight width/motion configurations (1280, 768, 390, 320 px, standard/reduced). CodeQL logged 4/4 JavaScript files and 2/2 Actions files scanned, with both result uploads successful.
+
+On the deployed site all 64 table buttons rendered. Opening R→S gave forward R3S, reverse RS and inverse R3S with restored identity. SVG first-marker coordinates were (32,14), (68,86), (14,32) in the respective forward, reverse and restored views. Swapping the draft alone left the applied result unchanged; Apply exchanged the actual proofs. R→R gave R2 in both directions; R3→R gave identity and all three marks aligned with the original. Undo and Reset restored previous and opening states. Five canonical pages and the custom 404 rendered; original cover loaded at intrinsic width 640. Checked flow had no page-origin console error or horizontal overflow. About/homepage, 16 topics, Discussions, and main-only were verified. Code, dependency, malware and secret alert lists showed zero open entries; no open PRs or issues at this checkpoint. This is an observed test result, not a general security or real-world fitness guarantee.
