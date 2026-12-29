@@ -2,7 +2,7 @@ export const operations=Object.freeze(['I','R','R2','R3','S','RS','R2S','R3S']);
 const pair=id=>{let index=operations.indexOf(id);if(index<0)throw Error('Unknown operation');return [index%4,index>=4?1:0]};
 const name=(k,s)=>operations[((k%4)+4)%4+4*s];
 // id=R^k S^s, apply S (left-right reflection) then k clockwise quarter turns in screen coordinates.
-export function transform(id,[x,y]){let [k,s]=pair(id);if(s)x=-x;for(let i=0;i<k;i++)[x,y]=[-y,x];return [x,y]}
+export function transform(id,[x,y]){let [k,s]=pair(id);if(s)x=-x;for(let i=0;i<k;i++)[x,y]=[-y,x];return [x===0?0:x,y===0?0:y]}
 export function compose(first,second){let [a,f]=pair(first),[b,g]=pair(second);return name(b+(g?-a:a),f^g)}
 export function inverse(id){return operations.find(op=>compose(id,op)==='I'&&compose(op,id)==='I')}
 export const points=Object.freeze([Object.freeze([-2,-1]),Object.freeze([1,-2]),Object.freeze([2,1]),Object.freeze([0,2])]);
