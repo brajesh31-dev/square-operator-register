@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {operations,compose,transform,inverse,register,points,initial,Editor} from '../site/model.mjs';
+// Independent literal permutation table on clockwise corners TL,TR,BR,BL.
+const perms={I:[0,1,2,3],R:[1,2,3,0],R2:[2,3,0,1],R3:[3,0,1,2],S:[1,0,3,2],RS:[2,1,0,3],R2S:[3,2,1,0],R3S:[0,3,2,1]};
+const corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
+function oracle(a,b){let p=perms[a].map(i=>perms[b][i]);return Object.keys(perms).find(id=>p.every((v,i)=>perms[id][i]===v));}
+function oraclePoint(id,[x,y]){let p=perms[id],a=corners[p[0]],b=corners[p[1]],d=corners[p[3]],u=(x+1)/2,v=(y+1)/2;return [a[0]+(b[0]-a[0])*u+(d[0]-a[0])*v,a[1]+(b[1]-a[1])*u+(d[1]-a[1])*v]}
+test('all 64 ordered pairs, commutation, coordinate action, table Latin property',()=>{let count=0;for(let a of operations){let row=[],column=[];for(let b of operations){let c=register({first:a,second:b}),expected=oracle(a,b);assert.equal(c.forward,expected);assert.equal(c.reverse,oracle(b,a));assert.equal(c.commute,expected===oracle(b,a));for(let p of points){assert.deepEqual(transform(c.forward,p),oraclePoint(expected,p));assert.deepEqual(transform(c.forward,p),transform(b,transform(a,p)));}row.push(c.forward);column.push(compose(b,a));count++}assert.equal(new Set(row).size,8);assert.equal(new Set(column).size,8)}assert.equal(count,64)});
+test('all 512 triples and independent permutation associativity',()=>{let count=0;for(let a of operations)for(let b of operations)for(let c of operations){let left=compose(compose(a,b),c),right=compose(a,compose(b,c));assert.equal(left,right);assert.equal(left,oracle(oracle(a,b),c));count++}assert.equal(count,512)});
+test('all 8 two-sided inverses and mark restoration',()=>{for(let a of operations){let b=inverse(a);assert.equal(oracle(a,b),'I');assert.equal(oracle(b,a),'I');for(let p of points)assert.deepEqual(transform(b,transform(a,p)),p)}});
+test('opening pair is noncommuting and quarter-turn pair is commuting',()=>{let r=register(initial);assert.deepEqual([r.forward,r.reverse,r.inv,r.undoProof,r.commute],['R3S','RS','R3S','I',false]);assert.deepEqual(r.forwardPoints,[[-1,-2],[-2,1],[1,2],[2,0]]);assert.deepEqual(r.restored,points);assert.equal(register({first:'R',second:'R'}).forward,'R2')});
+test('bounded history, distinct no-op, restoration',()=>{let e=new Editor();assert.equal(e.apply(initial),false);e.apply({first:'S',second:'R'});assert.equal(e.history.length,1);assert.ok(e.undo());assert.deepEqual(e.current,initial);for(let i=0;i<35;i++)e.apply({first:i%2===0?'R':'S',second:'I'});assert.equal(e.history.length,32);e.reset();assert.equal(e.history.length,0);assert.deepEqual(e.current,initial)});
+test('invalid operator rejected',()=>{assert.throws(()=>compose('unknown','R'));assert.throws(()=>transform('?',points[0]));assert.throws(()=>new Editor().apply({first:'R',second:'bad'}))});
