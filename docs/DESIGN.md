@@ -1,0 +1,3 @@
+# Art direction
+
+An imagined Swiss-index-inspired geometry notebook, with warm cream stock, graphite type and a restrained blue registration accent. The asymmetric mark is four original colored points joined by a polygon; the cover arrays four transformations with exact coordinates. Large editorial headlines and monospace provenance captions establish a distinct rhythm. The bench arranges three image proofs side by side, paired with precise operator and point receipts and a compact table. All art is authored vector geometry, not copied decorative templates or photography. On narrow screens page sections stack and the square images and table remain bounded. Short button transitions respect reduced motion.
